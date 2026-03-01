@@ -1,0 +1,13 @@
+diff --git a/third_party/torch-xpu-ops/cmake/SYCLTLA.cmake b/third_party/torch-xpu-ops/cmake/SYCLTLA.cmake
+index 6266abf6..9740dbfa 100644
+--- a/third_party/torch-xpu-ops/cmake/SYCLTLA.cmake
++++ b/third_party/torch-xpu-ops/cmake/SYCLTLA.cmake
+@@ -9,6 +9,8 @@
+ macro(replace_cmake_build_flags)
+   set(CMAKE_C_FLAG_BK "${CMAKE_C_FLAGS}")
+   set(CMAKE_CXX_FLAGS_BK "${CMAKE_CXX_FLAGS}")
++  string(REPLACE "-Werror=format-security" "" CMAKE_C_FLAGS "${CMAKE_C_FLAGS}")
++  string(REPLACE "-Werror=format-security" "" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
+   string(REPLACE "-Werror=format" "" CMAKE_C_FLAGS "${CMAKE_C_FLAGS}")
+   string(REPLACE "-Werror=format" "" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
+   string(REPLACE "-Werror=unused-variable" "" CMAKE_C_FLAGS "${CMAKE_C_FLAGS}")

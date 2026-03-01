@@ -1,0 +1,21 @@
+diff --git a/third_party/torch-xpu-ops/src/BuildOnLinux.cmake b/third_party/torch-xpu-ops/src/BuildOnLinux.cmake
+index d1a362ab..5ef3c147 100644
+--- a/third_party/torch-xpu-ops/src/BuildOnLinux.cmake
++++ b/third_party/torch-xpu-ops/src/BuildOnLinux.cmake
+@@ -87,6 +87,7 @@ if(USE_SYCLTLA)
+ 
+     # Set Compile options for sycltla kernels
+     target_compile_definitions(${sycl_lib} PRIVATE ${SYCLTLA_COMPILE_DEFINITIONS})
++    target_compile_definitions(${sycl_lib} PRIVATE GLOG_USE_GLOG_EXPORT)
+     target_include_directories(${sycl_lib} PRIVATE ${SYCLTLA_INCLUDE_DIRS})
+   endforeach()
+ 
+@@ -102,6 +103,8 @@ foreach(lib ${TORCH_XPU_OPS_LIBRARIES})
+   torch_compile_options(${lib})
+   target_compile_options_if_supported(${lib} "-Wno-deprecated-copy")
+   target_compile_options(${lib} PRIVATE ${TORCH_XPU_OPS_FLAGS})
++  # glog 0.7+ requires GLOG_USE_GLOG_EXPORT for SYCL compilation (icpx)
++  target_compile_definitions(${lib} PRIVATE GLOG_USE_GLOG_EXPORT)
+ 
+   target_include_directories(${lib} PUBLIC ${TORCH_XPU_OPS_INCLUDE_DIRS})
+   target_include_directories(${lib} PUBLIC ${ATen_XPU_INCLUDE_DIRS})

@@ -1,0 +1,12 @@
+diff --git a/cmake/public/xpu.cmake b/cmake/public/xpu.cmake
+index b39e31d0ade8..276ca2a1234c 100644
+--- a/cmake/public/xpu.cmake
++++ b/cmake/public/xpu.cmake
+@@ -52,5 +52,5 @@ if(WIN32)
+     set(XPU_ENABLE_KINETO TRUE)
+   endif()
+ else()
+-  set(XPU_ENABLE_KINETO TRUE)
++  set(XPU_ENABLE_KINETO FALSE)
+ endif()
+\ No newline at end of file
